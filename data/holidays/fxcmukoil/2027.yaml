@@ -1,0 +1,7 @@
+# Hand-curated FXCM broker closures (New Year's Day and Christmas Day).
+# Note: 2027-12-25 falls on Saturday (weekend).
+market: FXCMUKOil
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-12-25", name: "Christmas Day", type: closed}

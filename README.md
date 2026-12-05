@@ -72,17 +72,24 @@ func main() {
 | Rates           | `th.MarketRates`         | America/New_York    |
 | Metals          | `th.MarketMetals`        | America/New_York    |
 
-NASDAQ includes the Blue Ocean ATS overnight session (8pm–4am ET, Sun–Thu).
+NASDAQ uses `America/New_York`: `premarket` 04:00–09:30, `regular` 09:30–16:00,
+`postmarket` 16:00–20:00, and `overnight` 21:00–03:55+1 (Sun–Thu) from December 6, 2026
+under Nasdaq's 23/5 Global Trading Schedule (with a 20:00–21:00 ET maintenance pause
+Mon–Thu and a 03:55–04:00 ET transition pause before premarket per
+[ETA #2026-72](https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-72)). Earlier
+dates retain the prior Blue Ocean ATS overnight window (20:00–04:00+1 ET, Sun–Thu).
 
 TWSE covers board-lot equity trading Monday–Friday: `regular` 09:00–13:30
 (no lunch break) and `postmarket` 14:00–14:30 in `Asia/Taipei` (UTC+8).
 The postmarket phase represents the after-hours fixed-price order window;
 orders are matched once at 14:30. Phase starts are inclusive and ends exclusive.
 Pre-open order collection, odd-lot and block trading are outside this schedule.
-The embedded 2026 calendar includes all 18 scheduled weekday closures, including
-the February 12–13 settlement-only days, and has no half-days.
-Sources: [TWSE trading mechanism](https://www.twse.com.tw/en/products/system/trading.html)
-and [2026 holiday calendar](https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html&queryYear=2026).
+The embedded 2026 and 2027 calendars include all scheduled weekday closures
+(18 in 2026, 19 in 2027), including the two settlement-only days before Lunar
+New Year, and have no half-days.
+Sources: [TWSE trading mechanism](https://www.twse.com.tw/en/products/system/trading.html),
+[2026 holiday calendar](https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html&queryYear=2026),
+and [2027 holiday calendar](https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html&queryYear=2027).
 
 KRX uses `Asia/Seoul` (UTC+9): `premarket` 08:00–09:00,
 `regular` 09:00–15:30, and `postmarket` 15:40–20:00 from September 14, 2026.
@@ -130,7 +137,8 @@ date (`YYYY-MM-DD`, inclusive in the market's timezone) and a complete
 `weekly_schedule`. The latest applicable override replaces the base weekly
 schedule; omitted weekdays are closed. Earlier dates use the base schedule.
 Holiday closures and `half_day_schedule` still apply. See `data/markets/krx.yaml`
-for an example. Other markets retain their existing unversioned schedules.
+and `data/markets/nasdaq.yaml` for examples. Other markets retain their existing
+unversioned schedules.
 
 Go and Rust use this directory directly; there is no second calendar copy. Updating
 these files takes effect when consumers upgrade their pinned dependency and rebuild.
@@ -151,7 +159,7 @@ python3 scripts/check_parity.py
 cargo package --locked
 ```
 
-The parity check compares all 13 markets over the entire embedded 2026 year,
+The parity check compares all 13 markets over the embedded 2026–2027 years,
 including surrounding year boundaries, every phase start/end and fixed UTC probes.
 It verifies status, timeline metadata and offsets, next open, and next close against
 the existing Go implementation. All query tests run offline with embedded data.

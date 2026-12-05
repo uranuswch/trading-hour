@@ -1,0 +1,25 @@
+# Source: https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html&queryYear=2027
+# Weekday closures (19 days -> 242 trading days), including the two settlement-only
+# days before Lunar New Year. The published 2027 calendar has no half-days.
+market: TWSE
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-02-02", name: "Lunar New Year (settlement only)", type: closed}
+  - {date: "2027-02-03", name: "Lunar New Year (settlement only)", type: closed}
+  - {date: "2027-02-04", name: "Lunar New Year", type: closed}
+  - {date: "2027-02-05", name: "Lunar New Year", type: closed}
+  - {date: "2027-02-08", name: "Lunar New Year", type: closed}
+  - {date: "2027-02-09", name: "Lunar New Year (observed)", type: closed}
+  - {date: "2027-02-10", name: "Lunar New Year (observed)", type: closed}
+  - {date: "2027-03-01", name: "Peace Memorial Day (observed)", type: closed}
+  - {date: "2027-04-05", name: "Tomb Sweeping Day", type: closed}
+  - {date: "2027-04-06", name: "Children's Day (observed)", type: closed}
+  - {date: "2027-04-30", name: "Labour Day (observed)", type: closed}
+  - {date: "2027-06-09", name: "Dragon Boat Festival", type: closed}
+  - {date: "2027-09-15", name: "Mid-Autumn Festival", type: closed}
+  - {date: "2027-09-28", name: "Teachers' Day", type: closed}
+  - {date: "2027-10-11", name: "National Day (observed)", type: closed}
+  - {date: "2027-10-25", name: "Taiwan Restoration Day", type: closed}
+  - {date: "2027-12-24", name: "Constitution Day (observed)", type: closed}
+  - {date: "2027-12-31", name: "New Year's Day 2028 (observed)", type: closed}

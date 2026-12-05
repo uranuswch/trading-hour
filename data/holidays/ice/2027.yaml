@@ -1,0 +1,11 @@
+# Source: ICE Futures Europe (IFEU) Brent Crude 2027 Trading Schedule
+# https://www.ice.com/holiday-hours
+# Full-day closures for Brent Crude futures. Note: 2027-12-25 falls on Saturday;
+# 2027-12-24 has an early close (13:00 GMT) and 2027-12-27 is open for Brent.
+# ICE does not define a half_day_schedule in data/markets/ice.yaml.
+market: ICE
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-03-26", name: "Good Friday", type: closed}
+  - {date: "2027-12-25", name: "Christmas Day", type: closed}

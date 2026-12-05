@@ -1,0 +1,24 @@
+# Source: KASA 2027 Official Almanac (2027년도 월력요항) & KRX market holiday rules
+# Includes substitute holidays for Seollal (Feb 9), Labor Day (May 3), Constitution Day
+# (Jul 19, re-designated a statutory holiday in 2026), Liberation Day (Aug 16),
+# National Foundation Day (Oct 4), Hangeul Day (Oct 11), Christmas Day (Dec 27),
+# plus KRX year-end closing day (Dec 31).
+market: KRX
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-02-08", name: "Seollal", type: closed}
+  - {date: "2027-02-09", name: "Seollal (substitute holiday)", type: closed}
+  - {date: "2027-03-01", name: "Independence Movement Day", type: closed}
+  - {date: "2027-05-03", name: "Labor Day (substitute holiday)", type: closed}
+  - {date: "2027-05-05", name: "Children's Day", type: closed}
+  - {date: "2027-05-13", name: "Buddha's Birthday", type: closed}
+  - {date: "2027-07-19", name: "Constitution Day (substitute holiday)", type: closed}
+  - {date: "2027-08-16", name: "Liberation Day (substitute holiday)", type: closed}
+  - {date: "2027-09-14", name: "Chuseok", type: closed}
+  - {date: "2027-09-15", name: "Chuseok", type: closed}
+  - {date: "2027-09-16", name: "Chuseok", type: closed}
+  - {date: "2027-10-04", name: "National Foundation Day (substitute holiday)", type: closed}
+  - {date: "2027-10-11", name: "Hangeul Day (substitute holiday)", type: closed}
+  - {date: "2027-12-27", name: "Christmas Day (substitute holiday)", type: closed}
+  - {date: "2027-12-31", name: "Year-End Market Closing Day", type: closed}
