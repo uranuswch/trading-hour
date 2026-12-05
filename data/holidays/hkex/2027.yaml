@@ -1,0 +1,21 @@
+# Source: https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Holiday-Schedule
+# Weekday closures and half-day trading sessions (morning only, no afternoon session).
+market: HKEX
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-02-05", name: "Eve of Lunar New Year", type: half_day}
+  - {date: "2027-02-08", name: "Third Day of Lunar New Year", type: closed}
+  - {date: "2027-02-09", name: "Fourth Day of Lunar New Year", type: closed}
+  - {date: "2027-03-26", name: "Good Friday", type: closed}
+  - {date: "2027-03-29", name: "Easter Monday", type: closed}
+  - {date: "2027-04-05", name: "Ching Ming Festival", type: closed}
+  - {date: "2027-05-13", name: "Birthday of the Buddha", type: closed}
+  - {date: "2027-06-09", name: "Tuen Ng Festival", type: closed}
+  - {date: "2027-07-01", name: "HKSAR Establishment Day", type: closed}
+  - {date: "2027-09-16", name: "Day following Mid-Autumn Festival", type: closed}
+  - {date: "2027-10-01", name: "National Day", type: closed}
+  - {date: "2027-10-08", name: "Chung Yeung Festival", type: closed}
+  - {date: "2027-12-24", name: "Christmas Eve", type: half_day}
+  - {date: "2027-12-27", name: "First weekday after Christmas Day", type: closed}
+  - {date: "2027-12-31", name: "New Year's Eve", type: half_day}

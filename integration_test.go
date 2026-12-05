@@ -70,3 +70,60 @@ func TestNASDAQFallBack(t *testing.T) {
 		t.Errorf("Mon 09:30 post-fallback: got (%v, %v)", st.Open, st.Session)
 	}
 }
+
+func TestHolidays2027AllMarkets(t *testing.T) {
+	cases := []struct {
+		name        string
+		market      MarketType
+		date        string
+		wantHoliday bool
+		wantHalfDay bool
+	}{
+		{"NASDAQ New Year", MarketNASDAQ, "2027-01-01", true, false},
+		{"NASDAQ Black Friday half-day", MarketNASDAQ, "2027-11-26", false, true},
+		{"NASDAQ Christmas observed", MarketNASDAQ, "2027-12-24", true, false},
+		{"Rates Juneteenth observed", MarketRates, "2027-06-18", true, false},
+		{"Rates Black Friday half-day", MarketRates, "2027-11-26", false, true},
+		{"CME Good Friday closed", MarketCME, "2027-03-26", true, false},
+		{"CME Juneteenth half-day", MarketCME, "2027-06-18", false, true},
+		{"CME Christmas observed closed", MarketCME, "2027-12-24", true, false},
+		{"Metals Thanksgiving half-day", MarketMetals, "2027-11-25", false, true},
+		{"ICE Good Friday closed", MarketICE, "2027-03-26", true, false},
+		{"FX New Year closed", MarketFX, "2027-01-01", true, false},
+		{"FXCMUKOil New Year closed", MarketFXCMUKOil, "2027-01-01", true, false},
+		{"FXCMUSOil New Year closed", MarketFXCMUSOil, "2027-01-01", true, false},
+		{"HKEX Lunar New Year Eve half-day", MarketHKEX, "2027-02-05", false, true},
+		{"HKEX Lunar New Year closed", MarketHKEX, "2027-02-08", true, false},
+		{"HKEX Christmas Eve half-day", MarketHKEX, "2027-12-24", false, true},
+		{"HKEX Dec 27 closed", MarketHKEX, "2027-12-27", true, false},
+		{"ChinaAShare Spring Festival", MarketChinaAShare, "2027-02-05", true, false},
+		{"ChinaAShare National Day", MarketChinaAShare, "2027-10-07", true, false},
+		{"TSE Vernal Equinox observed", MarketTSE, "2027-03-22", true, false},
+		{"TSE Year-End closed", MarketTSE, "2027-12-31", true, false},
+		{"TWSE settlement-only day", MarketTWSE, "2027-02-02", true, false},
+		{"TWSE New Year 2028 observed", MarketTWSE, "2027-12-31", true, false},
+		{"KRX Seollal substitute", MarketKRX, "2027-02-09", true, false},
+		{"KRX Labor Day substitute", MarketKRX, "2027-05-03", true, false},
+		{"KRX Constitution Day substitute", MarketKRX, "2027-07-19", true, false},
+		{"KRX Year-End closing", MarketKRX, "2027-12-31", true, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			d, err := time.Parse(time.DateOnly, tc.date)
+			if err != nil {
+				t.Fatal(err)
+			}
+			ds, err := Timeline(d, tc.market)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if ds.IsHoliday != tc.wantHoliday || ds.IsHalfDay != tc.wantHalfDay {
+				t.Errorf("%s %s: flags = (holiday=%v, halfDay=%v), want (%v, %v)",
+					tc.market, tc.date, ds.IsHoliday, ds.IsHalfDay, tc.wantHoliday, tc.wantHalfDay)
+			}
+			if ds.HolidayName == "" {
+				t.Errorf("%s %s: empty HolidayName", tc.market, tc.date)
+			}
+		})
+	}
+}

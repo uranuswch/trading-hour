@@ -165,7 +165,92 @@ fn timeline_and_next_boundaries_retain_local_time_and_half_days() {
         next_open(at("2026-12-25T10:00:00-05:00"), Market::Nasdaq)
             .unwrap()
             .timestamp(),
-        at("2026-12-27T20:00:00-05:00")
+        at("2026-12-27T21:00:00-05:00")
+    );
+}
+
+#[test]
+fn nasdaq_23_5_schedule_and_2027_calendars() {
+    for (market, when, session) in [
+        // Pre-cutover retains historical BOAT 20:00-04:00 overnight.
+        (
+            Market::Nasdaq,
+            "2026-12-03T20:00:00-05:00",
+            Session::Overnight,
+        ),
+        // Cutover Sunday 2026-12-06: overnight starts at 21:00 ET.
+        (Market::Nasdaq, "2026-12-06T20:00:00-05:00", Session::Closed),
+        (Market::Nasdaq, "2026-12-06T20:59:59-05:00", Session::Closed),
+        (
+            Market::Nasdaq,
+            "2026-12-06T21:00:00-05:00",
+            Session::Overnight,
+        ),
+        // Mon-Thu 20:00-21:00 ET daily maintenance pause.
+        (
+            Market::Nasdaq,
+            "2026-12-07T19:59:59-05:00",
+            Session::PostMarket,
+        ),
+        (Market::Nasdaq, "2026-12-07T20:00:00-05:00", Session::Closed),
+        (Market::Nasdaq, "2026-12-07T20:59:59-05:00", Session::Closed),
+        (
+            Market::Nasdaq,
+            "2026-12-07T21:00:00-05:00",
+            Session::Overnight,
+        ),
+        (
+            Market::Nasdaq,
+            "2026-12-08T03:59:59-05:00",
+            Session::Overnight,
+        ),
+        (
+            Market::Nasdaq,
+            "2026-12-08T04:00:00-05:00",
+            Session::PreMarket,
+        ),
+        // 2027 holiday overnight anchoring under 23/5 (MLK Day 2027-01-18).
+        (Market::Nasdaq, "2027-01-17T21:00:00-05:00", Session::Closed),
+        (Market::Nasdaq, "2027-01-18T20:59:59-05:00", Session::Closed),
+        (
+            Market::Nasdaq,
+            "2027-01-18T21:00:00-05:00",
+            Session::Overnight,
+        ),
+        // 2027 Christmas observed Fri Dec 24.
+        (Market::Nasdaq, "2027-12-23T21:00:00-05:00", Session::Closed),
+        (Market::Nasdaq, "2027-12-24T10:00:00-05:00", Session::Closed),
+        // Sample 2027 holidays across other markets.
+        (Market::Hkex, "2027-02-05T11:59:59+08:00", Session::Regular),
+        (Market::Hkex, "2027-02-05T13:00:00+08:00", Session::Closed),
+        (
+            Market::ChinaAShare,
+            "2027-02-05T10:00:00+08:00",
+            Session::Closed,
+        ),
+        (Market::Tse, "2027-03-22T10:00:00+09:00", Session::Closed),
+        (Market::Twse, "2027-02-02T10:00:00+08:00", Session::Closed),
+        (Market::Krx, "2027-05-03T10:00:00+09:00", Session::Closed),
+        (Market::Krx, "2027-07-19T10:00:00+09:00", Session::Closed),
+        (Market::Cme, "2027-12-24T10:00:00-05:00", Session::Closed),
+        (Market::Ice, "2027-03-26T10:00:00-04:00", Session::Closed),
+    ] {
+        let status = is_open(at(when), market).unwrap();
+        assert_eq!(status.session, session, "{market} {when}");
+        assert_eq!(status.open, session != Session::Closed);
+    }
+
+    assert_eq!(
+        next_open(at("2026-12-07T20:00:00-05:00"), Market::Nasdaq)
+            .unwrap()
+            .timestamp(),
+        at("2026-12-07T21:00:00-05:00")
+    );
+    assert_eq!(
+        next_close(at("2026-12-07T20:00:00-05:00"), Market::Nasdaq)
+            .unwrap()
+            .timestamp(),
+        at("2026-12-08T04:00:00-05:00")
     );
 }
 
@@ -174,6 +259,7 @@ fn every_market_is_available_with_explicit_coverage_and_bounded_inputs() {
     for market in Market::ALL {
         assert_eq!(market.as_str().parse::<Market>(), Ok(market));
         assert!(holiday_years(market).unwrap().contains(&2026));
+        assert!(holiday_years(market).unwrap().contains(&2027));
         assert!(timeline(date("2026-03-02"), market).is_ok());
         assert_eq!(is_open(i64::MAX, market), Err(Error::InvalidDateTime));
         assert_eq!(next_open(i64::MIN, market), Err(Error::InvalidDateTime));

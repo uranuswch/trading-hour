@@ -1,0 +1,23 @@
+# Source: https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+# Weekday non-business days for Tokyo Stock Exchange (JPX).
+# Jan 2-3 fall on Sat/Sun; Vernal Equinox (Mar 21 Sun) is observed Mon Mar 22.
+market: TSE
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-01-11", name: "Coming of Age Day", type: closed}
+  - {date: "2027-02-11", name: "National Foundation Day", type: closed}
+  - {date: "2027-02-23", name: "Emperor's Birthday", type: closed}
+  - {date: "2027-03-22", name: "Vernal Equinox Day (observed)", type: closed}
+  - {date: "2027-04-29", name: "Showa Day", type: closed}
+  - {date: "2027-05-03", name: "Constitution Memorial Day", type: closed}
+  - {date: "2027-05-04", name: "Greenery Day", type: closed}
+  - {date: "2027-05-05", name: "Children's Day", type: closed}
+  - {date: "2027-07-19", name: "Marine Day", type: closed}
+  - {date: "2027-08-11", name: "Mountain Day", type: closed}
+  - {date: "2027-09-20", name: "Respect for the Aged Day", type: closed}
+  - {date: "2027-09-23", name: "Autumnal Equinox Day", type: closed}
+  - {date: "2027-10-11", name: "Sports Day", type: closed}
+  - {date: "2027-11-03", name: "Culture Day", type: closed}
+  - {date: "2027-11-23", name: "Labor Thanksgiving Day", type: closed}
+  - {date: "2027-12-31", name: "Market Holiday", type: closed}

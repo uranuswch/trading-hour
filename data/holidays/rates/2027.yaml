@@ -1,0 +1,16 @@
+# Source: https://www.nyse.com/markets/hours-calendars
+# Follows the NYSE holiday calendar, consistent with 2026.yaml.
+market: Rates
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-01-18", name: "Martin Luther King Jr. Day", type: closed}
+  - {date: "2027-02-15", name: "Presidents' Day", type: closed}
+  - {date: "2027-03-26", name: "Good Friday", type: closed}
+  - {date: "2027-05-31", name: "Memorial Day", type: closed}
+  - {date: "2027-06-18", name: "Juneteenth (observed)", type: closed}
+  - {date: "2027-07-05", name: "Independence Day (observed)", type: closed}
+  - {date: "2027-09-06", name: "Labor Day", type: closed}
+  - {date: "2027-11-25", name: "Thanksgiving Day", type: closed}
+  - {date: "2027-11-26", name: "Day After Thanksgiving", type: half_day}
+  - {date: "2027-12-24", name: "Christmas Day (observed)", type: closed}

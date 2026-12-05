@@ -16,6 +16,32 @@ weekly_schedule:
   saturday: []
   sunday:
     - {session: overnight,  start: "20:00", end: "04:00+1"}
+
+# From 2026-12-06, Nasdaq 23/5 Global Trading Schedule takes effect
+# (SEC Release No. 34-105199 / SR-NASDAQ-2025-109):
+#   - Day session: premarket 04:00-09:30, regular 09:30-16:00, postmarket 16:00-20:00 ET
+#   - Daily maintenance/clearing pause: 20:00-21:00 ET (Mon-Thu)
+#   - Night session (overnight): 21:00-04:00+1 ET (Sun-Thu)
+# Earlier dates retain the prior Blue Ocean ATS overnight window (20:00-04:00+1 ET).
+weekly_schedule_overrides:
+  - effective_from: "2026-12-06"
+    weekly_schedule:
+      monday: &weekday_23_5
+        - {session: premarket,  start: "04:00", end: "09:30"}
+        - {session: regular,    start: "09:30", end: "16:00"}
+        - {session: postmarket, start: "16:00", end: "20:00"}
+        - {session: overnight,  start: "21:00", end: "04:00+1"}
+      tuesday: *weekday_23_5
+      wednesday: *weekday_23_5
+      thursday: *weekday_23_5
+      friday:
+        - {session: premarket,  start: "04:00", end: "09:30"}
+        - {session: regular,    start: "09:30", end: "16:00"}
+        - {session: postmarket, start: "16:00", end: "20:00"}
+      saturday: []
+      sunday:
+        - {session: overnight,  start: "21:00", end: "04:00+1"}
+
 half_day_schedule:
   - {session: premarket,  start: "04:00", end: "09:30"}
   - {session: regular,    start: "09:30", end: "13:00"}

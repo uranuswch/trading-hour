@@ -1,0 +1,24 @@
+# Source: State Council Notice on 2027 Public Holidays (Guoban Famingdian [2026] No. 10)
+# Weekday closures for SSE/SZSE. Adjusted working weekends (Jan 31, Feb 14, May 8,
+# Sep 26, Oct 9) remain closed for A-Share trading per exchange rules.
+market: ChinaAShare
+year: 2027
+holidays:
+  - {date: "2027-01-01", name: "New Year's Day", type: closed}
+  - {date: "2027-02-05", name: "Spring Festival", type: closed}
+  - {date: "2027-02-08", name: "Spring Festival", type: closed}
+  - {date: "2027-02-09", name: "Spring Festival", type: closed}
+  - {date: "2027-02-10", name: "Spring Festival", type: closed}
+  - {date: "2027-02-11", name: "Spring Festival", type: closed}
+  - {date: "2027-02-12", name: "Spring Festival", type: closed}
+  - {date: "2027-04-05", name: "Qingming Festival", type: closed}
+  - {date: "2027-05-03", name: "Labour Day", type: closed}
+  - {date: "2027-05-04", name: "Labour Day", type: closed}
+  - {date: "2027-05-05", name: "Labour Day", type: closed}
+  - {date: "2027-06-09", name: "Dragon Boat Festival", type: closed}
+  - {date: "2027-09-15", name: "Mid-Autumn Festival", type: closed}
+  - {date: "2027-10-01", name: "National Day", type: closed}
+  - {date: "2027-10-04", name: "National Day", type: closed}
+  - {date: "2027-10-05", name: "National Day", type: closed}
+  - {date: "2027-10-06", name: "National Day", type: closed}
+  - {date: "2027-10-07", name: "National Day", type: closed}
