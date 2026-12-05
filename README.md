@@ -73,10 +73,11 @@ func main() {
 | Metals          | `th.MarketMetals`        | America/New_York    |
 
 NASDAQ uses `America/New_York`: `premarket` 04:00–09:30, `regular` 09:30–16:00,
-`postmarket` 16:00–20:00, and `overnight` 21:00–04:00+1 (Sun–Thu) from December 6, 2026
-under Nasdaq's 23/5 Global Trading Schedule (with a daily 20:00–21:00 ET maintenance
-pause Mon–Thu). Earlier dates retain the prior Blue Ocean ATS overnight window
-(20:00–04:00+1 ET, Sun–Thu).
+`postmarket` 16:00–20:00, and `overnight` 21:00–03:55+1 (Sun–Thu) from December 6, 2026
+under Nasdaq's 23/5 Global Trading Schedule (with a 20:00–21:00 ET maintenance pause
+Mon–Thu and a 03:55–04:00 ET transition pause before premarket per
+[ETA #2026-72](https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-72)). Earlier
+dates retain the prior Blue Ocean ATS overnight window (20:00–04:00+1 ET, Sun–Thu).
 
 TWSE covers board-lot equity trading Monday–Friday: `regular` 09:00–13:30
 (no lunch break) and `postmarket` 14:00–14:30 in `Asia/Taipei` (UTC+8).

@@ -201,9 +201,11 @@ fn nasdaq_23_5_schedule_and_2027_calendars() {
         ),
         (
             Market::Nasdaq,
-            "2026-12-08T03:59:59-05:00",
+            "2026-12-08T03:54:59-05:00",
             Session::Overnight,
         ),
+        (Market::Nasdaq, "2026-12-08T03:55:00-05:00", Session::Closed),
+        (Market::Nasdaq, "2026-12-08T03:59:59-05:00", Session::Closed),
         (
             Market::Nasdaq,
             "2026-12-08T04:00:00-05:00",
@@ -248,6 +250,12 @@ fn nasdaq_23_5_schedule_and_2027_calendars() {
     );
     assert_eq!(
         next_close(at("2026-12-07T20:00:00-05:00"), Market::Nasdaq)
+            .unwrap()
+            .timestamp(),
+        at("2026-12-08T03:55:00-05:00")
+    );
+    assert_eq!(
+        next_open(at("2026-12-08T03:55:00-05:00"), Market::Nasdaq)
             .unwrap()
             .timestamp(),
         at("2026-12-08T04:00:00-05:00")

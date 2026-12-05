@@ -115,8 +115,10 @@ func TestIsOpenNASDAQ23x5(t *testing.T) {
 		{"Sun cutover 20:59:59 closed", time.Date(2026, 12, 6, 20, 59, 59, 0, ny), false, SessionClosed},
 		{"Sun cutover 21:00 overnight", time.Date(2026, 12, 6, 21, 0, 0, 0, ny), true, SessionOvernight},
 
-		// Regular 23/5 weekday with 20:00-21:00 maintenance pause.
-		{"Mon 03:59:59 overnight spillover", time.Date(2026, 12, 7, 3, 59, 59, 0, ny), true, SessionOvernight},
+		// Regular 23/5 weekday with 20:00-21:00 maintenance pause and 03:55-04:00 transition pause.
+		{"Mon 03:54:59 overnight spillover", time.Date(2026, 12, 7, 3, 54, 59, 0, ny), true, SessionOvernight},
+		{"Mon 03:55:00 overnight close pause", time.Date(2026, 12, 7, 3, 55, 0, 0, ny), false, SessionClosed},
+		{"Mon 03:59:59 pre-open pause", time.Date(2026, 12, 7, 3, 59, 59, 0, ny), false, SessionClosed},
 		{"Mon 04:00 premarket", time.Date(2026, 12, 7, 4, 0, 0, 0, ny), true, SessionPreMarket},
 		{"Mon 09:30 regular", time.Date(2026, 12, 7, 9, 30, 0, 0, ny), true, SessionRegular},
 		{"Mon 16:00 postmarket", time.Date(2026, 12, 7, 16, 0, 0, 0, ny), true, SessionPostMarket},
@@ -126,6 +128,8 @@ func TestIsOpenNASDAQ23x5(t *testing.T) {
 		{"Mon 20:59:59 daily pause end", time.Date(2026, 12, 7, 20, 59, 59, 0, ny), false, SessionClosed},
 		{"Mon 21:00 overnight start", time.Date(2026, 12, 7, 21, 0, 0, 0, ny), true, SessionOvernight},
 		{"Tue 02:00 overnight spillover", time.Date(2026, 12, 8, 2, 0, 0, 0, ny), true, SessionOvernight},
+		{"Tue 03:54:59 overnight end-1s", time.Date(2026, 12, 8, 3, 54, 59, 0, ny), true, SessionOvernight},
+		{"Tue 03:55:00 overnight end pause", time.Date(2026, 12, 8, 3, 55, 0, 0, ny), false, SessionClosed},
 		{"Tue 04:00 premarket", time.Date(2026, 12, 8, 4, 0, 0, 0, ny), true, SessionPreMarket},
 		{"Fri 20:00 closed", time.Date(2026, 12, 11, 20, 0, 0, 0, ny), false, SessionClosed},
 		{"Fri 21:00 closed (no Fri overnight)", time.Date(2026, 12, 11, 21, 0, 0, 0, ny), false, SessionClosed},
@@ -151,7 +155,8 @@ func TestIsOpenNASDAQ23x5(t *testing.T) {
 		// 2027 DST spring-forward (Sun 2027-03-14).
 		{"2027 DST Sun 20:59 closed", time.Date(2027, 3, 14, 20, 59, 0, 0, ny), false, SessionClosed},
 		{"2027 DST Sun 21:00 overnight EDT", time.Date(2027, 3, 14, 21, 0, 0, 0, ny), true, SessionOvernight},
-		{"2027 DST Mon 03:59 overnight EDT", time.Date(2027, 3, 15, 3, 59, 0, 0, ny), true, SessionOvernight},
+		{"2027 DST Mon 03:54:59 overnight EDT", time.Date(2027, 3, 15, 3, 54, 59, 0, ny), true, SessionOvernight},
+		{"2027 DST Mon 03:55:00 transition pause EDT", time.Date(2027, 3, 15, 3, 55, 0, 0, ny), false, SessionClosed},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

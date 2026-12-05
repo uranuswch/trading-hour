@@ -54,25 +54,31 @@ func TestNASDAQ23x5NextOpenClose(t *testing.T) {
 			name:      "cutover Sunday 20:00 closed until 21:00",
 			at:        time.Date(2026, 12, 6, 20, 0, 0, 0, ny),
 			wantOpen:  time.Date(2026, 12, 6, 21, 0, 0, 0, ny),
-			wantClose: time.Date(2026, 12, 7, 4, 0, 0, 0, ny),
+			wantClose: time.Date(2026, 12, 7, 3, 55, 0, 0, ny),
+		},
+		{
+			name:      "Mon 03:55 transition pause before premarket",
+			at:        time.Date(2026, 12, 7, 3, 55, 0, 0, ny),
+			wantOpen:  time.Date(2026, 12, 7, 4, 0, 0, 0, ny),
+			wantClose: time.Date(2026, 12, 7, 9, 30, 0, 0, ny),
 		},
 		{
 			name:      "Mon 20:00 daily maintenance pause",
 			at:        time.Date(2026, 12, 7, 20, 0, 0, 0, ny),
 			wantOpen:  time.Date(2026, 12, 7, 21, 0, 0, 0, ny),
-			wantClose: time.Date(2026, 12, 8, 4, 0, 0, 0, ny),
+			wantClose: time.Date(2026, 12, 8, 3, 55, 0, 0, ny),
 		},
 		{
 			name:      "Mon 21:00 overnight start",
 			at:        time.Date(2026, 12, 7, 21, 0, 0, 0, ny),
 			wantOpen:  time.Date(2026, 12, 8, 4, 0, 0, 0, ny),
-			wantClose: time.Date(2026, 12, 8, 4, 0, 0, 0, ny),
+			wantClose: time.Date(2026, 12, 8, 3, 55, 0, 0, ny),
 		},
 		{
 			name:      "Christmas 2027 observed Fri skips to Sun 21:00",
 			at:        time.Date(2027, 12, 24, 10, 0, 0, 0, ny),
 			wantOpen:  time.Date(2027, 12, 26, 21, 0, 0, 0, ny),
-			wantClose: time.Date(2027, 12, 27, 4, 0, 0, 0, ny),
+			wantClose: time.Date(2027, 12, 27, 3, 55, 0, 0, ny),
 		},
 	}
 	for _, c := range cases {
